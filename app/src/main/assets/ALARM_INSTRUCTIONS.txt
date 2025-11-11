@@ -1,0 +1,48 @@
+========================================
+   MP3 ALARM FILE INSTRUCTIONS
+========================================
+
+IMPORTANT: Add your alarm MP3 file here!
+
+Location: app/src/main/res/raw/alarm.mp3
+
+Steps:
+1. Take your MP3 alarm file
+2. Rename it to "alarm.mp3" (all lowercase, no spaces)
+3. Copy it to: app/src/main/res/raw/alarm.mp3
+4. Rebuild the project
+
+File Requirements:
+- Format: MP3
+- Name: alarm.mp3 (must be lowercase)
+- Duration: 2-5 seconds recommended
+- Size: Under 500KB
+
+Android Naming Rules for res/raw/ folder:
+✅ Only lowercase letters (a-z)
+✅ Only numbers (0-9)  
+✅ Only underscores (_)
+❌ NO uppercase letters
+❌ NO spaces
+❌ NO hyphens
+
+Valid examples:
+  alarm.mp3
+  alert_sound.mp3
+  warning123.mp3
+
+Invalid examples:
+  Alarm.mp3 (uppercase A)
+  ALARM.mp3 (all uppercase)
+  alarm sound.mp3 (space)
+  alarm-sound.mp3 (hyphen)
+
+After adding alarm.mp3:
+1. Sync Gradle
+2. Rebuild Project
+3. Run app
+4. Test 10-second alert
+
+For more details, see CUSTOM_ALARM_SETUP.md in project root.
+
+

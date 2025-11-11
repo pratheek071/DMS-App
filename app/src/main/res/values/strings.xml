@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Driver Monitor System</string>
+    
+    <!-- Button Text -->
+    <string name="start_monitoring">Start Monitoring</string>
+    <string name="stop_monitoring">Stop Monitoring</string>
+    
+    <!-- Status Messages -->
+    <string name="status_ready">Ready to Monitor</string>
+    <string name="status_monitoring">Monitoring Active</string>
+    <string name="status_stopped">Monitoring Stopped</string>
+    <string name="status_focused">Focused</string>
+    <string name="status_looking_left">Looking Left</string>
+    <string name="status_looking_right">Looking Right</string>
+    <string name="status_looking_down">Looking Down</string>
+    <string name="status_sleeping">Sleeping</string>
+    
+    <!-- Info Messages -->
+    <string name="confidence_na">Confidence: N/A</string>
+    <string name="confidence">Confidence: %.1f%%</string>
+    <string name="inference_time_na">Inference Time: N/A</string>
+    <string name="inference_time">Inference Time: %dms</string>
+    
+    <!-- Error Messages -->
+    <string name="error_camera_permission">Camera permission is required</string>
+    <string name="error_model_not_found">Model file not found. Please add dms.tflite to assets folder</string>
+    <string name="error_camera_init">Failed to initialize camera</string>
+    
+    <!-- Permissions -->
+    <string name="permission_camera_rationale">Camera access is needed to monitor driver behavior</string>
+</resources>

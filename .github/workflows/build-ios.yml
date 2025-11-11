@@ -1,0 +1,47 @@
+name: 🍎 Build iOS Only
+
+on:
+  workflow_dispatch:  # Manual trigger only
+  
+jobs:
+  build:
+    name: 🍎 Build iOS Framework
+    runs-on: macos-latest  # FREE Mac in cloud!
+    
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v3
+      
+      - name: ☕ Setup Java
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+      
+      - name: 🔧 Make gradlew executable
+        run: chmod +x gradlew
+      
+      - name: 🏗️ Build iOS Simulator Framework
+        run: ./gradlew :shared:linkDebugFrameworkIosSimulatorArm64
+      
+      - name: 🏗️ Build iOS Device Framework
+        run: ./gradlew :shared:linkReleaseFrameworkIosArm64
+        continue-on-error: true
+      
+      - name: 📦 Package
+        run: |
+          mkdir ios-frameworks
+          cp -R shared/build/bin/iosSimulatorArm64/debugFramework/shared.framework ios-frameworks/
+          echo "✅ iOS Framework ready for Xcode!" > ios-frameworks/README.txt
+      
+      - name: 📤 Upload Framework
+        uses: actions/upload-artifact@v3
+        with:
+          name: ios-framework
+          path: ios-frameworks/
+      
+      - name: ✅ Done!
+        run: echo "✅ iOS Framework ready! Download from Artifacts below."
+
+

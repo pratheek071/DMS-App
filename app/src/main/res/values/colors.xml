@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="light_gray">#FFCCCCCC</color>
+    
+    <!-- Card Colors -->
+    <color name="card_background">#CC1A1A1A</color>
+    
+    <!-- Button Colors -->
+    <color name="button_start">#FF4CAF50</color>
+    <color name="button_stop">#FFF44336</color>
+    
+    <!-- Status Colors -->
+    <color name="status_focused">#FF4CAF50</color>
+    <color name="status_warning">#FFFFC107</color>
+    <color name="status_danger">#FFF44336</color>
+</resources>
