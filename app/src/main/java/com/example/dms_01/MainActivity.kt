@@ -292,13 +292,16 @@ class MainActivity : AppCompatActivity() {
             .requireLensFacing(CameraSelector.LENS_FACING_FRONT)
             .build()
 
-        // Preview use case - high quality for display
+        // Preview use case - mirrored for natural selfie view
         val preview = Preview.Builder()
             .setTargetResolution(Size(720, 1280)) // Good quality preview
             .build()
             .also {
                 it.setSurfaceProvider(binding.viewFinder.surfaceProvider)
             }
+        
+        // Mirror preview for natural selfie mode (user sees themselves as in a mirror)
+        binding.viewFinder.scaleX = -1f
 
         // Image analysis use case - optimized for ML
         imageAnalyzer = ImageAnalysis.Builder()
@@ -726,6 +729,7 @@ class MainActivity : AppCompatActivity() {
 
         /**
          * Optimized bitmap conversion with proper orientation
+         * MIRROR the image to match Teachable Machine training (mirrored webcam)
          */
         private fun imageProxyToBitmapOptimized(imageProxy: ImageProxy): Bitmap {
             val bitmap = imageProxy.toBitmap()
@@ -733,14 +737,14 @@ class MainActivity : AppCompatActivity() {
             // Get rotation angle
             val rotationDegrees = imageProxy.imageInfo.rotationDegrees
             
-            // Create transformation matrix
+            // Create transformation matrix with mirroring
             val matrix = Matrix().apply {
                 // Rotate if needed
                 if (rotationDegrees != 0) {
                     postRotate(rotationDegrees.toFloat())
                 }
                 
-                // Mirror horizontally for front camera (selfie mode)
+                // Mirror horizontally - Teachable Machine uses mirrored webcam
                 postScale(-1f, 1f, bitmap.width / 2f, bitmap.height / 2f)
             }
             
